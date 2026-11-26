@@ -1,0 +1,172 @@
+/**
+ * Starter item list for the enquiry form / price calculator, merged into the
+ * database once by src/lib/bootstrap.ts. Prices are not known here, so new
+ * items start at 0 and are priced by the admin at /admin/pricing, which is the
+ * source of truth after that.
+ */
+export interface DefaultItemCategory {
+  name: string;
+  /** Misspelt names an existing category may have, renamed to `name`. */
+  aliases?: string[];
+  items: string[];
+}
+
+export const DEFAULT_ITEM_CATEGORIES: DefaultItemCategory[] = [
+  {
+    name: "Furniture",
+    aliases: ["furnitue"],
+    items: [
+      "Single Bed",
+      "Double Bed",
+      "Queen Size Bed",
+      "King Size Bed",
+      "Bunk Bed",
+      "Diwan / Settee",
+      "Single Mattress",
+      "Double Mattress",
+      "Sofa (1 Seater)",
+      "Sofa (2 Seater)",
+      "Sofa (3 Seater)",
+      "L-Shaped Sofa",
+      "Sofa Cum Bed",
+      "Recliner",
+      "Dining Table (4 Seater)",
+      "Dining Table (6 Seater)",
+      "Dining Table (8 Seater)",
+      "Dining Chair",
+      "Centre Table",
+      "Side Table",
+      "Bedside Table",
+      "Study Table",
+      "Computer Table",
+      "Office Chair",
+      "Plastic Chair",
+      "Rocking Chair",
+      "Wardrobe (1 Door)",
+      "Wardrobe (2 Door)",
+      "Wardrobe (3 Door)",
+      "Wardrobe (4 Door)",
+      "Steel Almirah",
+      "Chest of Drawers",
+      "Dressing Table",
+      "Bookshelf",
+      "Shoe Rack",
+      "TV Unit",
+      "Crockery Unit",
+    ],
+  },
+  {
+    name: "Electronics",
+    aliases: ["electronices"],
+    items: [
+      "TV (up to 32 inch)",
+      "TV (40 to 50 inch)",
+      "TV (55 inch and above)",
+      "Home Theatre",
+      "Speakers",
+      "Music System",
+      "Desktop Computer",
+      "Laptop",
+      "Printer",
+      "Gaming Console",
+      "Inverter",
+      "Inverter Battery",
+    ],
+  },
+  {
+    name: "Home Appliances",
+    items: [
+      "Refrigerator (Single Door)",
+      "Refrigerator (Double Door)",
+      "Refrigerator (Side by Side)",
+      "Mini Fridge",
+      "Washing Machine (Top Load)",
+      "Washing Machine (Front Load)",
+      "Washing Machine (Semi Automatic)",
+      "Split AC",
+      "Window AC",
+      "Air Cooler",
+      "Microwave Oven",
+      "OTG Oven",
+      "Dishwasher",
+      "Kitchen Chimney",
+      "Water Purifier",
+      "Geyser",
+      "Ceiling Fan",
+      "Table / Pedestal Fan",
+      "Room Heater",
+      "Vacuum Cleaner",
+      "Sewing Machine",
+    ],
+  },
+  {
+    name: "Kitchenware & Utensils",
+    items: [
+      "Utensils (per carton)",
+      "Crockery (per carton)",
+      "Groceries (per carton)",
+      "Gas Stove",
+      "Gas Cylinder",
+      "Induction Cooktop",
+      "Mixer Grinder",
+    ],
+  },
+  {
+    name: "Clothing & Personal Belongings",
+    items: [
+      "Clothes (per carton)",
+      "Shoes (per carton)",
+      "Books (per carton)",
+      "Suitcase / Bag",
+      "Metal Trunk",
+    ],
+  },
+  {
+    name: "Fragile & Valuable Items",
+    items: [
+      "Mirror",
+      "Glass Table Top",
+      "Glass Showpiece",
+      "Painting / Wall Art",
+      "Photo Frames (per carton)",
+      "Antique",
+      "Pooja Mandir / Idol",
+      "Aquarium",
+      "Chandelier",
+    ],
+  },
+  {
+    name: "Sports & Fitness Equipment",
+    items: [
+      "Bicycle",
+      "Treadmill",
+      "Exercise Cycle",
+      "Cross Trainer",
+      "Dumbbells / Weights",
+      "Gym Bench",
+      "Carrom Board",
+    ],
+  },
+  {
+    name: "Vehicles",
+    items: [
+      "Bike",
+      "Scooter",
+      "Car (Hatchback)",
+      "Car (Sedan)",
+      "Car (SUV)",
+    ],
+  },
+  {
+    name: "Other Items",
+    items: [
+      "Plant Pot",
+      "Baby Pram",
+      "Cradle",
+      "Toys (per carton)",
+      "Water Drum",
+      "Ladder",
+      "Miscellaneous (per carton)",
+    ],
+  },
+];

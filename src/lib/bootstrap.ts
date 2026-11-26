@@ -4,7 +4,9 @@ import { LOCATIONS } from "@/constants/locations";
 import { DEFAULT_SERVICE_CATEGORIES } from "@/constants/serviceCategories";
 import { DEFAULT_BLOG_POSTS } from "@/constants/blogPosts";
 import { DEFAULT_ABOUT_PAGES } from "@/constants/aboutPages";
+import { DEFAULT_ITEM_CATEGORIES } from "@/constants/priceItems";
 import { buildDefaultLocationContent } from "@/lib/defaultLocationContent";
+import { mergeItemCategories } from "@/lib/mergeItemCategories";
 
 /**
  * Install one set of starter content exactly once per database.
@@ -131,5 +133,12 @@ export async function bootstrapDatabase() {
         });
       }
     }
+  );
+
+  // Always "empty": the merge only fixes and adds, so it is safe on a filled table.
+  await installOnce(
+    "price-items-v3",
+    async () => true,
+    () => mergeItemCategories(prisma, DEFAULT_ITEM_CATEGORIES)
   );
 }

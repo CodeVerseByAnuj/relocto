@@ -5,6 +5,8 @@ import { DEFAULT_SERVICE_CATEGORIES } from "../src/constants/serviceCategories.t
 import { DEFAULT_BLOG_POSTS } from "../src/constants/blogPosts.ts";
 import { DEFAULT_ABOUT_PAGES } from "../src/constants/aboutPages.ts";
 import { buildDefaultLocationContent } from "../src/lib/defaultLocationContent.ts";
+import { DEFAULT_ITEM_CATEGORIES } from "../src/constants/priceItems.ts";
+import { mergeItemCategories } from "../src/lib/mergeItemCategories.ts";
 
 const prisma = new PrismaClient();
 
@@ -128,12 +130,19 @@ async function seedAboutPages() {
   console.log(`• Seeded ${created} new about pages.`);
 }
 
+async function seedPriceItems() {
+  // Merges only: admin prices and edits are kept, nothing is deleted.
+  const added = await mergeItemCategories(prisma, DEFAULT_ITEM_CATEGORIES);
+  console.log(`• Seeded ${added} new price calculator items.`);
+}
+
 async function main() {
   await seedAdmin();
   await seedLocations();
   await seedServiceCategories();
   await seedBlogPosts();
   await seedAboutPages();
+  await seedPriceItems();
 }
 
 main()
