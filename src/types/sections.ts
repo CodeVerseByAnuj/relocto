@@ -62,5 +62,8 @@ export interface Testimonial {
   author: string;
   role: string;
   rating: number;
-  avatarColor: string;
+  /** Customer photo; null shows the initials instead. */
+  imageUrl: string | null;
+  /** Uploaded video (/api/media/<id>) or a YouTube link. */
+  videoUrl: string | null;
 }

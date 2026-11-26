@@ -1,7 +1,12 @@
 import { TestimonialCard } from "@/components/sections/testimonials/TestimonialCard";
-import { TESTIMONIALS, TESTIMONIALS_SECTION } from "@/constants/testimonials";
+import { TESTIMONIALS_SECTION } from "@/constants/testimonials";
+import { getPublishedTestimonials } from "@/lib/queries/testimonial";
 
-export function TestimonialsSection() {
+/** Reviews managed at /admin/testimonials; hidden when there are none. */
+export async function TestimonialsSection() {
+  const testimonials = await getPublishedTestimonials();
+  if (testimonials.length === 0) return null;
+
   return (
     <section id="testimonials" className="scroll-mt-24 bg-secondary/40 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -15,9 +20,9 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {TESTIMONIALS.map((testimonial) => (
-            <TestimonialCard key={testimonial.author} {...testimonial} />
+        <div className="mt-10 grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {testimonials.map((testimonial, index) => (
+            <TestimonialCard key={index} index={index} {...testimonial} />
           ))}
         </div>
       </div>

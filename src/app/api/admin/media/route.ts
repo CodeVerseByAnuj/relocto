@@ -3,9 +3,12 @@ import { prisma } from "@/lib/prisma";
 import { getAdminOrNull } from "@/lib/auth";
 import {
   MAX_UPLOAD_BYTES,
+  MAX_VIDEO_BYTES,
   isAllowedImageType,
+  isAllowedVideoType,
   mediaUrl,
   ALLOWED_IMAGE_TYPES,
+  ALLOWED_VIDEO_TYPES,
 } from "@/lib/media";
 
 export const runtime = "nodejs";
@@ -27,7 +30,7 @@ export async function GET() {
   });
 }
 
-/** Upload one image file. Expects multipart/form-data with a `file` field. */
+/** Upload one image or video file. Expects multipart/form-data with a `file` field. */
 export async function POST(request: Request) {
   if (!(await getAdminOrNull())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -48,12 +51,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No file provided." }, { status: 400 });
   }
 
-  if (!isAllowedImageType(file.type)) {
+  const isVideo = isAllowedVideoType(file.type);
+  if (!isAllowedImageType(file.type) && !isVideo) {
     return NextResponse.json(
       {
-        error: `Unsupported type "${file.type || "unknown"}". Allowed: ${ALLOWED_IMAGE_TYPES.join(
-          ", "
-        )}.`,
+        error: `Unsupported type "${file.type || "unknown"}". Allowed: ${[
+          ...ALLOWED_IMAGE_TYPES,
+          ...ALLOWED_VIDEO_TYPES,
+        ].join(", ")}.`,
       },
       { status: 415 }
     );
@@ -62,9 +67,10 @@ export async function POST(request: Request) {
   if (file.size === 0) {
     return NextResponse.json({ error: "File is empty." }, { status: 400 });
   }
-  if (file.size > MAX_UPLOAD_BYTES) {
+  const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_UPLOAD_BYTES;
+  if (file.size > maxBytes) {
     return NextResponse.json(
-      { error: `File is too large (max ${MAX_UPLOAD_BYTES / (1024 * 1024)} MB).` },
+      { error: `File is too large (max ${maxBytes / (1024 * 1024)} MB).` },
       { status: 413 }
     );
   }

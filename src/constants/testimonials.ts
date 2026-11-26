@@ -2,17 +2,22 @@ import type { Testimonial } from "@/types/sections";
 
 export const TESTIMONIALS_SECTION = {
   title: "What Our Happy Clients Say",
-  description: "Three simple steps to a stress-free move.",
+  description: "Reviews from families and businesses we have moved.",
 } as const;
 
-export const TESTIMONIALS: Testimonial[] = [
+/**
+ * Starter reviews, installed once into an empty database (src/lib/bootstrap.ts).
+ * After that they are managed at /admin/testimonials.
+ */
+export const DEFAULT_TESTIMONIALS: Testimonial[] = [
   {
     quote:
       "Moving from Mumbai to Delhi was seamless. The packing was excellent and not even a single glass item broke. Highly recommended!",
     author: "Rahul Sharma",
     role: "Home Relocation",
     rating: 5,
-    avatarColor: "bg-blue-500",
+    imageUrl: null,
+    videoUrl: null,
   },
   {
     quote:
@@ -20,7 +25,8 @@ export const TESTIMONIALS: Testimonial[] = [
     author: "Priya Kapoor",
     role: "Office Move",
     rating: 5,
-    avatarColor: "bg-rose-500",
+    imageUrl: null,
+    videoUrl: null,
   },
   {
     quote:
@@ -28,6 +34,7 @@ export const TESTIMONIALS: Testimonial[] = [
     author: "Amit Verma",
     role: "Vehicle Shifting",
     rating: 5,
-    avatarColor: "bg-teal-500",
+    imageUrl: null,
+    videoUrl: null,
   },
 ];

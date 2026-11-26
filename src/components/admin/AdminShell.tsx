@@ -5,6 +5,7 @@ import {
   LayoutGrid,
   LogOut,
   MapPin,
+  MessageSquareQuote,
   Newspaper,
   Receipt,
   Tag,
@@ -90,6 +91,12 @@ export async function AdminShell({ admin, children }: AdminShellProps) {
             className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-slate-700 hover:bg-slate-100"
           >
             <Info className="size-4" /> About pages
+          </Link>
+          <Link
+            href="/admin/testimonials"
+            className="flex items-center gap-2 rounded-lg px-3 py-2 font-medium text-slate-700 hover:bg-slate-100"
+          >
+            <MessageSquareQuote className="size-4" /> Testimonials
           </Link>
           <Link
             href="/admin/account"

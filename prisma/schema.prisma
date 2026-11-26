@@ -323,3 +323,25 @@ model SiteSettings {
   /// Background poster used by the page heroes. Empty = the bundled default.
   posterImage String @default("")
 }
+
+/// One customer review in the "What Our Happy Clients Say" section, edited at
+/// /admin/testimonials. A review can have a photo, a video, both or neither.
+model Testimonial {
+  id        String  @id @default(cuid())
+  quote     String
+  author    String
+  /// Short line under the name, e.g. "Home Relocation, Mumbai to Delhi".
+  role      String  @default("")
+  rating    Int     @default(5)
+  /// Customer photo: shown as the avatar and as the video's cover image.
+  imageUrl  String?
+  /// An uploaded video (/api/media/<id>) or a YouTube link.
+  videoUrl  String?
+  published Boolean @default(true)
+  order     Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, order])
+}

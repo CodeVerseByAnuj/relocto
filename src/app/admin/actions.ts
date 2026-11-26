@@ -39,6 +39,8 @@ import { sendEmail } from "@/lib/leads";
 import { pricingSchema } from "@/lib/schemas/pricing";
 import { savePricing } from "@/lib/queries/pricing";
 import { savePosterImage } from "@/lib/queries/siteSettings";
+import { testimonialsSchema } from "@/lib/schemas/testimonial";
+import { saveTestimonials } from "@/lib/queries/testimonial";
 import { isMediaUrl } from "@/lib/media";
 import { slugify } from "@/lib/utils";
 
@@ -619,4 +621,29 @@ export async function closePriceRequestAction(id: string): Promise<void> {
   await prisma.priceRequest.update({ where: { id }, data: { status: "CLOSED" } });
   revalidatePath("/admin/price-requests");
   revalidatePath(`/admin/price-requests/${id}`);
+}
+
+export async function saveTestimonialsAction(
+  payload: unknown
+): Promise<ActionResult> {
+  await requireAdmin();
+
+  const parsed = testimonialsSchema.safeParse(payload);
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0];
+    // path is ["testimonials", index, field]: name the review by its number.
+    const [, index, fieldName] = issue?.path ?? [];
+    return {
+      ok: false,
+      error: issue
+        ? typeof index === "number"
+          ? `Review ${index + 1}${fieldName ? ` (${String(fieldName)})` : ""}: ${issue.message}`
+          : issue.message
+        : "Validation failed",
+    };
+  }
+
+  await saveTestimonials(parsed.data.testimonials);
+  revalidatePath("/admin/testimonials");
+  return { ok: true };
 }

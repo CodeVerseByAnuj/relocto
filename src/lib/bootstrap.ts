@@ -5,6 +5,7 @@ import { DEFAULT_SERVICE_CATEGORIES } from "@/constants/serviceCategories";
 import { DEFAULT_BLOG_POSTS } from "@/constants/blogPosts";
 import { DEFAULT_ABOUT_PAGES } from "@/constants/aboutPages";
 import { DEFAULT_ITEM_CATEGORIES } from "@/constants/priceItems";
+import { DEFAULT_TESTIMONIALS } from "@/constants/testimonials";
 import { buildDefaultLocationContent } from "@/lib/defaultLocationContent";
 import { mergeItemCategories } from "@/lib/mergeItemCategories";
 
@@ -140,5 +141,15 @@ export async function bootstrapDatabase() {
     "price-items-v3",
     async () => true,
     () => mergeItemCategories(prisma, DEFAULT_ITEM_CATEGORIES)
+  );
+
+  // The reviews that used to be hard-coded, so the section isn't empty on day one.
+  await installOnce(
+    "testimonials",
+    async () => (await prisma.testimonial.count()) === 0,
+    () =>
+      prisma.testimonial.createMany({
+        data: DEFAULT_TESTIMONIALS.map((t, order) => ({ ...t, order })),
+      })
   );
 }
