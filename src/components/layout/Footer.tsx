@@ -23,7 +23,11 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-24 lg:px-10">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
           <div className="flex flex-col gap-4">
-            <Logo variant="light" />
+            <Logo
+              variant="light"
+              className="w-fit max-w-full self-start"
+              imageClassName="h-auto w-44 max-w-full sm:h-auto sm:w-52 lg:w-56"
+            />
             <p className="max-w-sm text-sm leading-relaxed text-white/70">
               {FOOTER_DESCRIPTION}
             </p>

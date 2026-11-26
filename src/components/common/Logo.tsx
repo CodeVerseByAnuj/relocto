@@ -4,10 +4,11 @@ import { SITE_CONFIG } from "@/constants/site";
 
 interface LogoProps {
   className?: string;
+  imageClassName?: string;
   variant?: "dark" | "light";
 }
 
-export function Logo({ className, variant = "dark" }: LogoProps) {
+export function Logo({ className, imageClassName, variant = "dark" }: LogoProps) {
   return (
     <div
       className={cn(
@@ -21,7 +22,7 @@ export function Logo({ className, variant = "dark" }: LogoProps) {
         alt={SITE_CONFIG.fullName}
         width={1600}
         height={471}
-        className="h-12 w-auto sm:h-16"
+        className={cn("h-12 w-auto sm:h-16", imageClassName)}
         priority
       />
     </div>
