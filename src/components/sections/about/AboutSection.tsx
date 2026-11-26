@@ -49,7 +49,7 @@ export function AboutSection() {
                     aria-hidden="true"
                   />
                 ))}
-                <span className="-ml-2.5 flex size-8 items-center justify-center rounded-full border-2 border-brand-navy-dark bg-white text-[0.6rem] font-bold text-brand-navy">
+                <span className="-ml-2.5 flex h-8 min-w-8 items-center justify-center rounded-full border-2 border-brand-navy-dark bg-white px-1.5 text-[0.6rem] font-bold text-brand-navy">
                   {stats.members.value}
                 </span>
               </div>
@@ -64,6 +64,15 @@ export function AboutSection() {
               </p>
               <p className="text-[0.65rem] font-semibold tracking-wide text-white/80 uppercase">
                 {stats.experience.label}
+              </p>
+            </div>
+
+            <div className="hidden flex-1 items-center gap-2 border-l border-white/10 px-5 py-5 sm:flex">
+              <p className="text-2xl font-extrabold text-white sm:text-3xl">
+                {stats.established.value}
+              </p>
+              <p className="text-[0.65rem] font-semibold tracking-wide text-white/80 uppercase">
+                {stats.established.label}
               </p>
             </div>
           </div>

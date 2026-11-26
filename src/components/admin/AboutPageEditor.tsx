@@ -269,7 +269,7 @@ export function AboutPageEditor({ page }: { page: AboutPageContent }) {
         />
       </Section>
 
-      <Section title="Numbers" description="Headline figures, e.g. 40+ Years.">
+      <Section title="Numbers" description="Headline figures, e.g. 17+ Years.">
         <Text
           label="Section heading"
           value={form.statsTitle}
